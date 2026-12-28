@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <script>
+  /* GitHub Pages sert cette page à n'importe quelle adresse : on retrouve la racine du site */
+  (function () {
+    var base = "/", seg = location.pathname.split("/")[1];
+    if (/\.github\.io$/.test(location.hostname) && /^[\w.-]+$/.test(seg || "")) {
+      try {
+        var x = new XMLHttpRequest();
+        x.open("HEAD", "/" + seg + "/js/config.js", false);
+        x.send();
+        if (x.status === 200) base = "/" + seg + "/";
+      } catch (e) {}
+    }
+    document.write('<base href="' + base + '">');
+  })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable | STNA</title>
+  <meta name="description" content="Page introuvable.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23ffc61a'/%3E%3Ctext x='8' y='12.5' font-size='12' font-weight='bold' text-anchor='middle' fill='%231b1530'%3E?%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">STNA</a>
+    <button class="btn vert burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Menu principal"><ul class="menu" id="menu"><li><a href="index.html">Accueil</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="outils.html">Outils</a></li><li><a href="reseaux.html">Réseaux</a></li><li><a data-link="wiki" href="#">Wiki ↗</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenu">
+  <div class="wrap">
+    <section class="hero">
+      <h1 class="code">404</h1>
+      <p>Oups ! Ce tuyau ne mène nulle part.</p>
+      <a class="btn" href="index.html">Retour à l'accueil</a>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>&copy; <span id="annee">2026</span> STNA – Site créé par <strong>PoluxSuperShark</strong></p>
+    <p><a href="mentions-legales.html">Mentions légales</a> · <button type="button" class="lien" data-cookies>Gérer les cookies</button></p>
+    <p>Projet de fan non officiel, sans lien avec Nintendo.</p>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="vendor/tarteaucitron/tarteaucitron.min.js"></script>
+<script src="js/cookies.js"></script>
+</body>
+</html>
