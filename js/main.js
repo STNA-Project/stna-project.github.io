@@ -1,5 +1,6 @@
 (function () {
   var cfg = window.STNA || {};
+  var en = document.documentElement.lang === "en";
 
   // Liens externes définis dans config.js, ouverts dans un nouvel onglet
   document.querySelectorAll("[data-link]").forEach(function (a) {
@@ -12,7 +13,7 @@
       a.setAttribute("aria-disabled", "true");
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        toast("Ce lien arrive bientôt !");
+        toast(en ? "This link is coming soon!" : "Ce lien arrive bientôt !");
       });
     }
   });
@@ -21,10 +22,10 @@
   var video = document.querySelector(".youtube_player");
   if (video) {
     if (cfg.youtubeVideoId) video.setAttribute("videoID", cfg.youtubeVideoId);
-    else video.outerHTML = '<p class="vide">Vidéo à venir.</p>';
+    else video.outerHTML = '<p class="vide">' + (en ? "Video coming soon." : "Vidéo à venir.") + '</p>';
   }
   var discord = document.querySelector(".discord-widget");
-  if (discord && !cfg.discordServerId) discord.innerHTML = '<p class="vide">Widget Discord à venir.</p>';
+  if (discord && !cfg.discordServerId) discord.innerHTML = '<p class="vide">' + (en ? "Discord widget coming soon." : "Widget Discord à venir.") + '</p>';
 
   // Boutons « Gérer les cookies »
   document.addEventListener("click", function (e) {
